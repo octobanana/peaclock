@@ -46,7 +46,7 @@ The help output also contains the documentation for the key bindings and command
 ### Environment
 * Linux (supported)
 * BSD (untested)
-* macOS (untested)
+* macOS (supported)
 
 ### Requirements
 * C++17 compiler
