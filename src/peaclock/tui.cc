@@ -39,6 +39,17 @@ static constexpr char const* btos(bool const x) {
   return x ? "on" : "off";
 }
 
+// string to  bool
+static bool stob(std::string const& s) {
+  return "true" == s || "t" == s || "1" == s || "on" == s;
+}
+
+// Match a `set X bool` string
+static auto is_set_bool(std::string const& input, std::string const& name) {
+  std::string re = "^set\\s+" + name + "(?:\\s+(true|false|t|f|1|0|on|off))?$";
+  return OB::String::match(input, std::regex(re));
+}
+
 Tui::Tui(Parg const& parg) :
   _pg {parg},
   _colorterm {OB::Term::is_colorterm()}
@@ -2281,8 +2292,7 @@ std::optional<std::pair<bool, std::string>> Tui::command(std::string const& inpu
 
   else if (keys.size() >= 2 && keys.at(0) == "set")
   {
-    if ((match_opt = OB::String::match(input,
-            std::regex("^set\\s+date(?:\\s+(true|false|t|f|1|0|on|off))?$"))))
+    if ((match_opt = is_set_bool(input, "date")))
     {
       auto const match = match_opt.value().at(1);
 
@@ -2290,18 +2300,41 @@ std::optional<std::pair<bool, std::string>> Tui::command(std::string const& inpu
       {
         return std::make_pair(true, "set date "s + btos(_peaclock.cfg.date));
       }
-      else if ("true" == match || "t" == match || "1" == match || "on" == match)
-      {
-        _peaclock.cfg.date = true;
-      }
       else
       {
-        _peaclock.cfg.date = false;
+        _peaclock.cfg.date = stob(match);
       }
     }
 
-    else if ((match_opt = OB::String::match(input,
-            std::regex("^set\\s+seconds(?:\\s+(true|false|t|f|1|0|on|off))?$"))))
+    else if ((match_opt = is_set_bool(input, "hours")))
+    {
+      auto const match = match_opt.value().at(1);
+
+      if (match.empty())
+      {
+        return std::make_pair(true, "set hours "s + btos(_peaclock.cfg.hours));
+      }
+      else
+      {
+        _peaclock.cfg.hours = stob(match);
+      }
+    }
+
+    else if ((match_opt = is_set_bool(input, "minutes")))
+    {
+      auto const match = match_opt.value().at(1);
+
+      if (match.empty())
+      {
+        return std::make_pair(true, "set minutes "s + btos(_peaclock.cfg.minutes));
+      }
+      else
+      {
+        _peaclock.cfg.minutes = stob(match);
+      }
+    }
+
+    else if ((match_opt = is_set_bool(input, "seconds")))
     {
       auto const match = match_opt.value().at(1);
 
@@ -2309,18 +2342,13 @@ std::optional<std::pair<bool, std::string>> Tui::command(std::string const& inpu
       {
         return std::make_pair(true, "set seconds "s + btos(_peaclock.cfg.seconds));
       }
-      else if ("true" == match || "t" == match || "1" == match || "on" == match)
-      {
-        _peaclock.cfg.seconds = true;
-      }
       else
       {
-        _peaclock.cfg.seconds = false;
+        _peaclock.cfg.seconds = stob(match);
       }
     }
 
-    else if ((match_opt = OB::String::match(input,
-            std::regex("^set\\s+hour-24(?:\\s+(true|false|t|f|1|0|on|off))?$"))))
+    else if ((match_opt = is_set_bool(input, "hour-24")))
     {
       auto const match = match_opt.value().at(1);
 
@@ -2328,18 +2356,13 @@ std::optional<std::pair<bool, std::string>> Tui::command(std::string const& inpu
       {
         return std::make_pair(true, "set hour-24 "s + btos(_peaclock.cfg.hour_24));
       }
-      else if ("true" == match || "t" == match || "1" == match || "on" == match)
-      {
-        _peaclock.cfg.hour_24 = true;
-      }
       else
       {
-        _peaclock.cfg.hour_24 = false;
+        _peaclock.cfg.hour_24 = stob(match);
       }
     }
 
-    else if ((match_opt = OB::String::match(input,
-            std::regex("^set\\s+auto-size(?:\\s+(true|false|t|f|1|0|on|off))?$"))))
+    else if ((match_opt = is_set_bool(input, "auto-size")))
     {
       auto const match = match_opt.value().at(1);
 
@@ -2347,18 +2370,13 @@ std::optional<std::pair<bool, std::string>> Tui::command(std::string const& inpu
       {
         return std::make_pair(true, "set auto-size "s + btos(_peaclock.cfg.auto_size));
       }
-      else if ("true" == match || "t" == match || "1" == match || "on" == match)
-      {
-        _peaclock.cfg.auto_size = true;
-      }
       else
       {
-        _peaclock.cfg.auto_size = false;
+        _peaclock.cfg.auto_size = stob(match);
       }
     }
 
-    else if ((match_opt = OB::String::match(input,
-            std::regex("^set\\s+auto-ratio(?:\\s+(true|false|t|f|1|0|on|off))?$"))))
+    else if ((match_opt = is_set_bool(input, "auto-ratio")))
     {
       auto const match = match_opt.value().at(1);
 
@@ -2366,13 +2384,9 @@ std::optional<std::pair<bool, std::string>> Tui::command(std::string const& inpu
       {
         return std::make_pair(true, "set auto-ratio "s + btos(_peaclock.cfg.auto_ratio));
       }
-      else if ("true" == match || "t" == match || "1" == match || "on" == match)
-      {
-        _peaclock.cfg.auto_ratio = true;
-      }
       else
       {
-        _peaclock.cfg.auto_ratio = false;
+        _peaclock.cfg.auto_ratio = stob(match);
       }
     }
 
