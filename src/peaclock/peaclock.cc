@@ -46,7 +46,18 @@ void Peaclock::init_ctx(std::size_t const width, std::size_t const height)
     // set the buffer to a template
     if (cfg.view == View::digital)
     {
-      _ctx.buffer = cfg.seconds ? _clock_digital_seconds : _clock_digital;
+      std::vector<bool> segments = {cfg.hours, cfg.minutes, cfg.seconds};
+      switch (std::count(segments.begin(), segments.end(), true)) {
+      case 1:
+        _ctx.buffer = _clock_digital_single;
+        break;
+      case 2:
+        _ctx.buffer = _clock_digital_double;
+        break;
+      default:
+        _ctx.buffer = _clock_digital_triple;
+        break;
+      }
     }
     else if (cfg.view == View::binary)
     {
@@ -651,18 +662,29 @@ void Peaclock::set_date(std::tm const& time_now)
 
 void Peaclock::set_clock_digital()
 {
-  std::size_t const row_len {cfg.seconds ? 28ul : 18ul};
+  std::vector<bool> segments = {cfg.hours, cfg.minutes, cfg.seconds};
+  auto count = std::count(segments.begin(), segments.end(), true);
+  std::size_t const row_len = 10 * static_cast<std::size_t>(count) - 2;
+  std::size_t begin = 0;
 
-  fill_digital(row_len, 0, 3, Position::H);
-  fill_digital(row_len, 4, 7, Position::h);
-  fill_digital(row_len, 10, 13, Position::M);
-  fill_digital(row_len, 10, 13, Position::M);
-  fill_digital(row_len, 14, 17, Position::m);
+  if (cfg.hours)
+  {
+    fill_digital(row_len, begin,     begin + 3, Position::H);
+    fill_digital(row_len, begin + 4, begin + 7, Position::h);
+    begin = 10;
+  }
+
+  if (cfg.minutes)
+  {
+    fill_digital(row_len, begin,     begin + 3, Position::M);
+    fill_digital(row_len, begin + 4, begin + 7, Position::m);
+    begin += 10;
+  }
 
   if (cfg.seconds)
   {
-    fill_digital(row_len, 20, 23, Position::S);
-    fill_digital(row_len, 24, 27, Position::s);
+    fill_digital(row_len, begin,     begin + 3, Position::S);
+    fill_digital(row_len, begin + 4, begin + 7, Position::s);
   }
 }
 

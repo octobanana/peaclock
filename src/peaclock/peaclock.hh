@@ -357,6 +357,8 @@ public:
     std::string timer_exec;
 
     bool hour_24 {true};
+    bool hours {true};
+    bool minutes {true};
     bool seconds {false};
     bool date {true};
     bool auto_size {true};
@@ -479,7 +481,18 @@ private:
     0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,2,
   };
 
-  Clock const _clock_digital
+
+  Clock const _clock_digital_single
+  {
+    0, 0, 0,  0,  0, 0, 0,  2,
+    0, 0, 0,  0,  0, 0, 0,  2,
+    0, 0, 0,  0,  0, 0, 0,  2,
+    0, 0, 0,  0,  0, 0, 0,  2,
+    0, 0, 0,  0,  0, 0, 0,  2,
+  //      H   sp        h   nl
+  };
+
+  Clock const _clock_digital_double
   {
     0, 0, 0,  0,  0, 0, 0,  0, 0, 0,  0, 0, 0,  0,  0, 0, 0,  2,
     0, 0, 0,  0,  0, 0, 0,  0, 3, 0,  0, 0, 0,  0,  0, 0, 0,  2,
@@ -489,7 +502,7 @@ private:
   //      H   sp        h         :         M   sp        m   nl
   };
 
-  Clock const _clock_digital_seconds
+  Clock const _clock_digital_triple
   {
     0, 0, 0,  0,  0, 0, 0,  0, 0, 0,  0, 0, 0,  0,  0, 0, 0,  0, 0, 0,  0, 0, 0,  0,  0, 0, 0,  2,
     0, 0, 0,  0,  0, 0, 0,  0, 3, 0,  0, 0, 0,  0,  0, 0, 0,  0, 3, 0,  0, 0, 0,  0,  0, 0, 0,  2,

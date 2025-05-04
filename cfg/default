@@ -105,6 +105,12 @@ rate-status 5000
 # use 24 hour time
 set hour-24 on
 
+# display hours
+set hours on
+
+# display minutes
+set minutes on
+
 # display seconds
 set seconds off
 
